@@ -4,11 +4,15 @@ using UnityEngine;
 
 public class Ball : MonoBehaviour, IReset, IStop
 {
+    public const float maximumAngle = 90f;
     private Rigidbody2D rb;
     private ScoreKeeper scoreKeeper;
     private UIManager uiManager;
 
     [SerializeField] private float speed = 3;
+
+    [Range(0, maximumAngle)]
+    public float minimumAngle;
 
     private Transform follow;
 
@@ -41,9 +45,34 @@ public class Ball : MonoBehaviour, IReset, IStop
 
             return;
         }
+        ApplyVelocityCorrection();
+    }
 
-        if (Mathf.Abs(rb.linearVelocity.y) < Mathf.Abs(rb.linearVelocity.x) * 0.15f)
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Sign(rb.linearVelocity.y) * Mathf.Abs(rb.linearVelocity.x) * 0.15f);
+    private void ApplyVelocityCorrection()
+    {
+        var direction = rb.linearVelocity.normalized;
+
+        // Get the target vertical direction, preferring upwards if there isn't one
+        Vector3 pureDirection = new Vector3(0, direction.y == 0 ? 1 : Mathf.Sign(direction.y), 0);
+
+        // If the dot product is less than our desired angle...
+        if (Vector3.Dot(pureDirection, direction) * maximumAngle < minimumAngle)
+        {
+            // Get the raw angle between our current direction and the pure direction
+            float signedAngle = Vector3.SignedAngle(pureDirection, direction, Vector3.forward);
+
+            // Get the sign of that angle
+            float angleDirection = Mathf.Sign(signedAngle);
+
+            // Get the degrees allowed
+            float angleRotation = (maximumAngle - minimumAngle) * angleDirection;
+
+            // Rotate the pure direction using the desired angle
+            Vector3 finalDirection = Quaternion.AngleAxis(angleRotation, Vector3.forward) * pureDirection;
+
+            // That informs our final velocity
+            rb.linearVelocity = finalDirection * speed;
+        }
 
         if (rb.linearVelocity.magnitude != speed)
         {
