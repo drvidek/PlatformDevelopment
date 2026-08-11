@@ -522,71 +522,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d17c1a1996c8446ceb53971545bb86d6, type: 3}
---- !u!1 &376066514 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6961603806697000735, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
-  m_PrefabInstance: {fileID: 456560263}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &376066522
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 376066514}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 378ee1f28b10546db8aa2e5be59a6345, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MultiTouchReader
-  onTouchBegin:
-    m_PersistentCalls:
-      m_Calls: []
-  onTouchStay:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 827390621}
-        m_TargetAssemblyTypeName: Paddle, Assembly-CSharp
-        m_MethodName: MoveTowardsScreenPosition
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onTouchEnd:
-    m_PersistentCalls:
-      m_Calls: []
-  onFingerCountChange:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1568417094}
-        m_TargetAssemblyTypeName: CatchInput, Assembly-CSharp
-        m_MethodName: CheckFingers
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1335153668}
-        m_TargetAssemblyTypeName: LabelFromInt, Assembly-CSharp
-        m_MethodName: Set
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!4 &384671210 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2975585627956169999, guid: d17c1a1996c8446ceb53971545bb86d6, type: 3}
@@ -685,6 +620,134 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d17c1a1996c8446ceb53971545bb86d6, type: 3}
+--- !u!1 &419422076
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 419422079}
+  - component: {fileID: 419422078}
+  - component: {fileID: 419422077}
+  m_Layer: 0
+  m_Name: InputReader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &419422077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419422076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 908799791207c4303b37163a6662f420, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputReader
+  onPointerUpdate:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 827390621}
+        m_TargetAssemblyTypeName: Paddle, Assembly-CSharp
+        m_MethodName: GetPointer
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onPointerPress:
+    m_PersistentCalls:
+      m_Calls: []
+  onPointerPosition:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &419422078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419422076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: 190a543e142f346d493541022808f78d, type: 3}
+  m_NotificationBehavior: 2
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents:
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 419422077}
+        m_TargetAssemblyTypeName: InputReader, Assembly-CSharp
+        m_MethodName: OnPress
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: baa293dd-9e53-4f9c-9009-8b54381acfa9
+    m_ActionName: 'Touch/TouchPress[/Mouse/leftButton]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 419422077}
+        m_TargetAssemblyTypeName: InputReader, Assembly-CSharp
+        m_MethodName: OnPosition
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 3666edf0-377c-46a4-8a85-3551d7155167
+    m_ActionName: 'Touch/TouchPosition[/Mouse/position]'
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Touch
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
+--- !u!4 &419422079
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419422076}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.39393, y: -0, z: 1.17849}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &436907238
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -854,9 +917,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1335153671}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6961603806697000735, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 376066522}
     - targetCorrespondingSourceObject: {fileID: 7360676374036848644, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
       insertIndex: -1
       addedObject: {fileID: 414032061}
@@ -1746,8 +1806,6 @@ GameObject:
   m_Component:
   - component: {fileID: 827390622}
   - component: {fileID: 827390621}
-  - component: {fileID: 827390623}
-  - component: {fileID: 827390624}
   m_Layer: 0
   m_Name: Paddle
   m_TagString: Untagged
@@ -1784,66 +1842,6 @@ Transform:
   - {fileID: 1599286392}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &827390623
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 827390620}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: -944628639613478452, guid: 190a543e142f346d493541022808f78d, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: Touch
-  m_DefaultActionMap: Touch
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
---- !u!114 &827390624
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 827390620}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 279924ec14fb44c04966ae463a73f2ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TouchReader
-  onTouch:
-    m_PersistentCalls:
-      m_Calls: []
-  onTouchHeld:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 827390621}
-        m_TargetAssemblyTypeName: Paddle, Assembly-CSharp
-        m_MethodName: MoveTowardsScreenPosition
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!4 &848202167 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2975585627956169999, guid: d17c1a1996c8446ceb53971545bb86d6, type: 3}
@@ -2718,7 +2716,6 @@ GameObject:
   - component: {fileID: 1568417088}
   - component: {fileID: 1568417092}
   - component: {fileID: 1568417093}
-  - component: {fileID: 1568417094}
   m_Layer: 0
   m_Name: Ball
   m_TagString: Untagged
@@ -2889,19 +2886,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf36385b1b66a4d4ba0a3cfa650ece87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1568417094
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1568417087}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58192da24882340b78e04bc2ee63bcaa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CatchInput
-  catchFingerCount: 2
 --- !u!1 &1599286391
 GameObject:
   m_ObjectHideFlags: 0
@@ -3736,3 +3720,4 @@ SceneRoots:
   - {fileID: 295642992}
   - {fileID: 1733221747}
   - {fileID: 456560263}
+  - {fileID: 419422079}

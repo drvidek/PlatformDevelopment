@@ -1,0 +1,68 @@
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
+
+public class PointerController : MonoBehaviour
+{
+    public struct Pointer
+    {
+        public Pointer(Vector2 screenPosition, bool isPressed)
+        {
+            this.screenPosition = screenPosition;
+            this.isPressed = isPressed;
+        }
+
+        public Vector2 screenPosition;
+        public bool isPressed;
+
+        public Vector3 GetWorldPosition(Camera camera)
+        {
+            return camera.ScreenToWorldPoint(screenPosition);
+        }
+    }
+
+    /// <summary>
+    /// Signals a new pointer every frame during which contact is made with the screen.
+    /// </summary>
+    public UnityEvent<Pointer> onPointerUpdate;
+
+    /// <summary>
+    /// Signals when the pointer begins or ends.
+    /// </summary>
+    public UnityEvent<bool> onPointerPress;
+
+    /// <summary>
+    /// Signals when the pointer changes position (screen space).
+    /// </summary>
+    public UnityEvent<Vector2> onPointerPosition;
+
+    private Vector2 screenPosition;
+    private bool isPressed;
+    private bool isPointerActive;
+
+    void Update()
+    {
+        if (isPointerActive)
+        {
+            onPointerUpdate.Invoke(new Pointer(screenPosition, isPressed));
+        }
+    }
+
+    void LateUpdate()
+    {
+        isPointerActive = isPressed;
+    }
+
+    public void OnPress(InputAction.CallbackContext context)
+    {
+        isPointerActive = true;
+        isPressed = context.performed;
+        onPointerPress.Invoke(isPressed);
+    }
+
+    public void OnPosition(InputAction.CallbackContext context)
+    {
+        screenPosition = context.ReadValue<Vector2>();
+        onPointerPosition.Invoke(screenPosition);
+    }
+}

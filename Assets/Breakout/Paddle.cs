@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Paddle : MonoBehaviour, IReset
@@ -7,10 +5,10 @@ public class Paddle : MonoBehaviour, IReset
     [Tooltip("How fast the paddle can move towards the touch input")]
     [SerializeField] private float speed;
 
+    /*
     private int fingerCurrentId = -1;
 
     // Update is called once per frame
-    /*
     void Update()
     {
         if (!RoundManager.Singleton.RoundActive)
@@ -41,10 +39,9 @@ public class Paddle : MonoBehaviour, IReset
     }
     */
 
-    public void MoveTowardsScreenPosition(Vector2 position)
+    public void GetPointer(PointerController.Pointer pointer)
     {
-        position = Camera.main.ScreenToWorldPoint(position);
-        MoveTowards(position);
+        MoveTowards(pointer.GetWorldPosition(Camera.main));
     }
 
     public void MoveTowards(Vector2 position)
