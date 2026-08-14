@@ -55,7 +55,7 @@ public class RoundManager : MonoBehaviour
     {
         roundActive = true;
 
-        foreach (IReset item in FindObjectsOfType<MonoBehaviour>(true).OfType<IReset>())
+        foreach (IReset item in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<IReset>())
         {
             item.Reset();
         }
@@ -64,7 +64,7 @@ public class RoundManager : MonoBehaviour
     public void EndGame()
     {
         roundActive = false;
-        foreach (IStop item in FindObjectsOfType<MonoBehaviour>(true).OfType<IStop>())
+        foreach (IStop item in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<IStop>())
         {
             item.Stop();
         }

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.EnhancedTouch;
 
 public class PointerController : MonoBehaviour
 {
@@ -39,6 +40,12 @@ public class PointerController : MonoBehaviour
     private Vector2 screenPosition;
     private bool isPressed;
     private bool isPointerActive;
+
+    void Start()
+    {
+        // Turns on enhanced touches, simplifying multi-touch reading 
+        EnhancedTouchSupport.Enable();
+    }
 
     void Update()
     {
