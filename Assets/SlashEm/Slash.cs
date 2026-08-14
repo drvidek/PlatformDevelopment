@@ -4,35 +4,18 @@ using Pointer = Multi.PointerController.Pointer;
 
 public class Slash : MonoBehaviour
 {
-    public const float pollingFrequency = 0.1f;
-
     public int touchID;
 
     public TrailRenderer trail;
 
-    public Gradient gradient;
-
     [Tooltip("How many world units a slice must travel in one frame to be considered full power")]
-    public float powerFactor = 1f;
+    public float requiredDistance = 2f;
+
+    public int precision = 15;
+
+    public LayerMask hitMask;
 
     public Action onDestroy;
-
-    private Vector2 _delta;
-
-    public Vector2 delta
-    {
-        get
-        {
-            return _delta;
-        }
-        private set
-        {
-            _delta = value;
-            deltaDistance = _delta.magnitude;
-        }
-    }
-
-    public float deltaDistance { get; private set; }
 
     public void Initialise(Pointer pointer)
     {
@@ -47,26 +30,47 @@ public class Slash : MonoBehaviour
             trail.autodestruct = true;
             return;
         }
-        Vector3 newPosition = pointer.GetWorldPosition(SlashController.mainCamera);
-        delta = newPosition - transform.position;
-        transform.position = newPosition;
-        SetColor();
+        transform.position = pointer.GetWorldPosition(SlashController.mainCamera);
+    }
+
+    public void Cast()
+    {
+        Vector3[] points = new Vector3[trail.positionCount];
+        trail.GetPositions(points);
+
+        if (ApproximateLength(points) < requiredDistance) return;
+
+        int _1 = Mathf.Max(1, trail.positionCount / precision);
+        Vector2 start, end, direction;
+
+        for (int i = 0; i < points.Length - 1; i += _1)
+        {
+            start = points[i];
+            int next = Mathf.Min(i + _1, points.Length - 1);
+            end = points[next];
+            direction = (end - start).normalized;
+            float distance = Vector3.Distance(start, end);
+            foreach (var hit in Physics2D.RaycastAll(start, direction, distance, hitMask))
+            {
+                Destroy(hit.collider.gameObject);
+            }
+        }
+    }
+
+    private float ApproximateLength(Vector3[] points)
+    {
+        int _1 = Mathf.Max(1, trail.positionCount / precision);
+        float totalLength = 0;
+        for (int i = 0; i < points.Length - 1; i += _1)
+        {
+            int next = Mathf.Min(i + _1, points.Length - 1);
+            totalLength += Vector3.Distance(points[i], points[next]);
+        }
+        return totalLength;
     }
 
     public void OnDestroy()
     {
         onDestroy?.Invoke();
-    }
-
-    public void SetColor()
-    {
-        if (Time.time % pollingFrequency > Time.deltaTime)
-            return;
-
-        print("setting color with" + deltaDistance);
-        var grad = new Gradient();
-        var col = gradient.Evaluate(deltaDistance / powerFactor);
-        grad.SetKeys(new GradientColorKey[] { new(col, 0) }, new GradientAlphaKey[] { new(1, 0) });
-        trail.colorGradient = grad;
     }
 }

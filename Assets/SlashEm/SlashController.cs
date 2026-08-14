@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
 using Pointer = Multi.PointerController.Pointer;
 
 public class SlashController : MonoBehaviour
@@ -15,6 +13,14 @@ public class SlashController : MonoBehaviour
     void Awake()
     {
         mainCamera = Camera.main;
+    }
+
+    void FixedUpdate()
+    {
+        foreach (var slash in slashesActive)
+        {
+            slash.Cast();
+        }
     }
 
     public void ReadPointer(Pointer pointer)
