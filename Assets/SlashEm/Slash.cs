@@ -1,72 +1,79 @@
 using UnityEngine;
 using System;
-using Pointer = Multi.PointerController.Pointer;
+using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class Slash : MonoBehaviour
 {
-    public int touchID;
 
     public TrailRenderer trail;
 
-    [Tooltip("How many world units a slice must travel in one frame to be considered full power")]
-    public float requiredDistance = 2f;
+    public float minWorldDistance = 0.2f;
 
-    public int precision = 15;
+    public float worldRadius = .1f;
 
     public LayerMask hitMask;
 
     public Action onDestroy;
+    
+    private int touchID;
 
-    public void Initialise(Pointer pointer)
+    public bool isActive {get; private set; }
+
+    // Used to calculate a valid slash distance
+    private Vector3 previousPosition;
+
+    public void Initialise(Touch touch)
     {
-        touchID = pointer.touchID;
-        UpdateFromPointer(pointer);
+        touchID = touch.touchId;
+        UpdateFromTouch(touch);
     }
 
-    public void UpdateFromPointer(Pointer pointer)
+    public void UpdateFromTouch(Touch touch)
     {
-        if (!pointer.isPressed)
+        if (!touch.inProgress)
         {
             trail.autodestruct = true;
             return;
         }
-        transform.position = pointer.GetWorldPosition(SlashController.mainCamera);
+
+        transform.position = GetWorldPosition(touch);
     }
 
-    public void Cast()
+    public void TryCast()
     {
-        Vector3[] points = new Vector3[trail.positionCount];
-        trail.GetPositions(points);
+        // Get the total change in position since last FixedUpdate
+        Vector3 delta = transform.position - previousPosition;
 
-        if (ApproximateLength(points) < requiredDistance) return;
+        // Cache a new previous position for next FixedUpdate
+        previousPosition = transform.position;
 
-        int _1 = Mathf.Max(1, trail.positionCount / precision);
-        Vector2 start, end, direction;
+        // .magnitude is expensive so it's worth calculating and caching
+        float distanceTravelled = delta.magnitude;
 
-        for (int i = 0; i < points.Length - 1; i += _1)
+        // Determine our active status based on how far we travelled since last FixedUpdate
+        trail.emitting = isActive = distanceTravelled >= minWorldDistance;
+
+
+        // If we didn't travel far enough, stop
+        if (!isActive)
+            return;
+
+        foreach (var hit in Physics2D.CircleCastAll(transform.position, worldRadius, delta.normalized, distanceTravelled, hitMask))
         {
-            start = points[i];
-            int next = Mathf.Min(i + _1, points.Length - 1);
-            end = points[next];
-            direction = (end - start).normalized;
-            float distance = Vector3.Distance(start, end);
-            foreach (var hit in Physics2D.RaycastAll(start, direction, distance, hitMask))
-            {
-                Destroy(hit.collider.gameObject);
-            }
+            Destroy(hit.collider.gameObject);
         }
     }
 
-    private float ApproximateLength(Vector3[] points)
+    public bool MatchTouch(Touch touch)
     {
-        int _1 = Mathf.Max(1, trail.positionCount / precision);
-        float totalLength = 0;
-        for (int i = 0; i < points.Length - 1; i += _1)
-        {
-            int next = Mathf.Min(i + _1, points.Length - 1);
-            totalLength += Vector3.Distance(points[i], points[next]);
-        }
-        return totalLength;
+        return touchID == touch.touchId;
+    }
+
+    private Vector3 GetWorldPosition(Touch touch)
+    {
+        Vector3 pos = SlashController.mainCamera.ScreenToWorldPoint(touch.screenPosition);
+        pos.z = 0;
+        return pos;
     }
 
     public void OnDestroy()

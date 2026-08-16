@@ -10,6 +10,7 @@ public class EnemyController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Quick and dirty timer
         if (Time.time % spawnInterval < Time.deltaTime)
         {
             SpawnEnemy();

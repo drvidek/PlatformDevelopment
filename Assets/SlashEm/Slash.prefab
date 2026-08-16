@@ -175,8 +175,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slash
   touchID: 0
   trail: {fileID: 6268089239250984373}
-  requiredDistance: 3
-  precision: 15
+  minWorldDistance: 0.15
+  worldRadius: 0.1
   hitMask:
     serializedVersion: 2
     m_Bits: 256

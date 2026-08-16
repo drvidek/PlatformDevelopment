@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Pointer = Multi.PointerController.Pointer;
+using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class SlashController : MonoBehaviour
 {
@@ -19,28 +19,28 @@ public class SlashController : MonoBehaviour
     {
         foreach (var slash in slashesActive)
         {
-            slash.Cast();
+            slash.TryCast();
         }
     }
 
-    public void ReadPointer(Pointer pointer)
+    public void ReadPointer(Touch touch)
     {
         foreach (var slash in slashesActive)
         {
-            if (pointer.MatchTouchID(slash.touchID))
+            if (slash.MatchTouch(touch))
             {
-                slash.UpdateFromPointer(pointer);
+                slash.UpdateFromTouch(touch);
                 return;
             }
         }
 
-        AddNewSlash(pointer);
+        AddNewSlash(touch);
     }
 
-    private void AddNewSlash(Pointer pointer)
+    private void AddNewSlash(Touch touch)
     {
         var slash = Instantiate(prefab);
-        slash.Initialise(pointer);
+        slash.Initialise(touch);
         slash.onDestroy += () => slashesActive.Remove(slash);
         slashesActive.Add(slash);
     }
