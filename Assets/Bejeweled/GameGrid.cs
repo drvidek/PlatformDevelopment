@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public abstract class GameGrid<T> : MonoBehaviour where T : GamePiece
 {
@@ -44,13 +45,13 @@ public abstract class GameGrid<T> : MonoBehaviour where T : GamePiece
         return coord.x >= -gridSizeHalf && coord.x <= gridSizeHalf && coord.y >= -gridSizeHalf && coord.y <= gridSizeHalf;
     }
 
-    public void TrySelectPiece(Vector2 screenPosition)
+    public void TrySelectPiece(PointerController.Pointer pointer)
     {
-        if (selectedPiece)
+        if (selectedPiece || !pointer.isPressed)
             return;
 
-        Vector3 pos = Camera.main.ScreenToWorldPoint(screenPosition);
-        Vector3Int coord = grid.WorldToCell(pos);
+
+        Vector3Int coord = grid.WorldToCell(pointer.GetWorldPosition(Camera.main));
         selectedPiece = GetPieceAtCoord(coord);
         if (selectedPiece)
         {
@@ -58,12 +59,18 @@ public abstract class GameGrid<T> : MonoBehaviour where T : GamePiece
         }
     }
 
-    public void UpdateSelectedPiece(Vector2 screenPosition)
+    public void UpdateSelectedPiece(PointerController.Pointer pointer)
     {
         if (!selectedPiece)
             return;
 
-        Vector3 pos = Camera.main.ScreenToWorldPoint(screenPosition);
+        if (!pointer.isPressed)
+        {
+            DropSelectedPiece();
+            return;
+        }
+
+        Vector3 pos = pointer.GetWorldPosition(Camera.main);
         pos.z = 0;
         selectedPiece.transform.position = pos;
     }
@@ -79,16 +86,23 @@ public abstract class GameGrid<T> : MonoBehaviour where T : GamePiece
         // Determine which cell matches that spot
         Vector3Int coordLanding = grid.WorldToCell(landingPos);
 
-        // Signal the contents have changed at the given coordinate
-        OnGridContentsChanging(coordLanding);
-
-        // Once that's been processed, move the selected piece to the new cell
+        // Move the selected piece to the new cell
         SnapToCoordCentre(selectedPiece.transform, coordLanding);
+
+        // If the new cell is the same as the old cell, no change is actually happening
+        if (coordLanding == coordPickup)
+            return;
+
+        // Clear the piece from the pickup position
+        AssignPieceToCoord(null, coordPickup);
+
+        // Signal the contents are about to change at the given coordinate
+        OnGridContentsChanging(coordLanding);
 
         // Set the moved piece internally
         AssignPieceToCoord(selectedPiece, coordLanding);
 
-        // Signal the contents are done changing
+        // Signal the contents are done changing at the given coordinate
         OnGridContentsChanged(coordLanding);
 
         // De-select the piece
@@ -104,7 +118,7 @@ public abstract class GameGrid<T> : MonoBehaviour where T : GamePiece
     {
         if (!ValidCoord(coord))
             return null;
-            
+
         // We have to offset by half the grid or we'll ask for a negative index
         return pieces[coord.x + gridSizeHalf, coord.y + gridSizeHalf];
     }

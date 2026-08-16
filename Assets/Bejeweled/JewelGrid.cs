@@ -25,8 +25,6 @@ namespace Bejeweled
             // Assign the piece to the old cell
             AssignPieceToCoord(displacedPiece, coordPickup);
 
-            AssignPieceToCoord(null, coord);
-
             // Check neighbours at that cell
             CheckNeighbours(coordPickup);
         }
