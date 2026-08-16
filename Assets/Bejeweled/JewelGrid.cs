@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Bejeweled
 {
-    public class JewelGrid : GameGrid
+    public class JewelGrid : GameGrid<Jewel>
     {
         private List<Jewel> jewelsScoredInRow = new();
         private List<Jewel> allJewelsScored = new();
@@ -14,12 +14,18 @@ namespace Bejeweled
             // Move the piece in the new location to the old location //
 
             // Get the piece which is being displaced at the new cell
-            GamePiece displacedPiece = GetPieceAtCoord(coord);
+            Jewel displacedPiece = GetPieceAtCoord(coord);
+
+            if (!displacedPiece)
+                return;
+
             // Move it physically to the old cell
             SnapToCoordCentre(displacedPiece.transform, coordPickup);
 
             // Assign the piece to the old cell
             AssignPieceToCoord(displacedPiece, coordPickup);
+
+            AssignPieceToCoord(null, coord);
 
             // Check neighbours at that cell
             CheckNeighbours(coordPickup);
@@ -31,16 +37,11 @@ namespace Bejeweled
             CheckNeighbours(coord);
         }
 
-        private Jewel GetJewelAtCoord(Vector3Int coord)
-        {
-            return GetPieceAtCoord(coord) as Jewel;
-        }
-
         private void CheckNeighbours(Vector3Int coordStart)
         {
             allJewelsScored.Clear();
 
-            Jewel jewelStart = GetJewelAtCoord(coordStart);
+            Jewel jewelStart = GetPieceAtCoord(coordStart);
 
             jewelsScoredInRow.Clear();
 
@@ -66,26 +67,38 @@ namespace Bejeweled
 
             allJewelsScored.Add(jewelStart);
 
+            if (allJewelsScored.Count < comboMin)
+                return;
+
             foreach (Jewel jewel in allJewelsScored)
             {
+                print("Destroying " + jewel.shape);
                 Destroy(jewel.gameObject);
             }
         }
 
         private void CheckNeighbour(Vector3Int coordStart, Vector3Int direction)
         {
+            // Calculate the neighbour coordinate
             Vector3Int coordCheck = coordStart + direction;
+
+            // If the neighbour is not valid, stop
             if (!ValidCoord(coordCheck))
             {
                 return;
             }
 
-            Jewel jewelA = GetJewelAtCoord(coordStart);
-            Jewel jewelB = GetJewelAtCoord(coordCheck);
+            // Get both pieces
+            Jewel jewelA = GetPieceAtCoord(coordStart);
+            Jewel jewelB = GetPieceAtCoord(coordCheck);
 
+            // If they match...
             if (Jewel.Match(jewelA, jewelB))
             {
+                // Add the new piece to the scoring list
                 jewelsScoredInRow.Add(jewelB);
+
+                // Check that piece's neighbour in the same direction
                 CheckNeighbour(coordCheck, direction);
             }
         }

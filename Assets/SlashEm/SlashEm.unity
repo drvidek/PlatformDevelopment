@@ -148,12 +148,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22116caed9c2a4e59aca7493bc7913dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Multi.PointerController
-  onPointerUpdate:
+  onTouch:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 688539523}
         m_TargetAssemblyTypeName: SlashController, Assembly-CSharp
-        m_MethodName: ReadPointer
+        m_MethodName: ReadTouch
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -208,6 +208,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlashController
   prefab: {fileID: 6597558887179426974, guid: b4b41b99be655403588cbb9333abee51, type: 3}
+  slashData:
+    minWorldDistance: 0.15
+    worldRadius: 0.1
+    hitMask:
+      serializedVersion: 2
+      m_Bits: 256
 --- !u!4 &688539524
 Transform:
   m_ObjectHideFlags: 0
@@ -254,6 +260,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   prefab: {fileID: 3347769550721320277, guid: 491c28f76b47f447b8a2319c4393f244, type: 3}
   spawnInterval: 0.5
+  enemySpeedMin: 0.25
+  enemySpeedMax: 0.5
 --- !u!4 &1389343841
 Transform:
   m_ObjectHideFlags: 0
@@ -263,7 +271,7 @@ Transform:
   m_GameObject: {fileID: 1389343839}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.33829, y: 1.22296, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -4,13 +4,12 @@ using Random = UnityEngine.Random;
 
 public class Enemy : MonoBehaviour
 {
-    public float speedMin = 1, speedMax = 2;
     public Action onDestroy;
     private float _speed;
 
-    public void Initialise()
+    public void Initialise(float speed)
     {
-        _speed = Random.Range(speedMin, speedMax);
+        _speed = speed;
     }
 
     public void Move()

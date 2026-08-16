@@ -4,27 +4,33 @@ using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class Slash : MonoBehaviour
 {
+    [Serializable]
+    public struct Data
+    {
+        public float minWorldDistance;
+
+        public float worldRadius;
+
+        public LayerMask hitMask;
+    }
 
     public TrailRenderer trail;
 
-    public float minWorldDistance = 0.2f;
-
-    public float worldRadius = .1f;
-
-    public LayerMask hitMask;
-
     public Action onDestroy;
-    
-    private int touchID;
 
-    public bool isActive {get; private set; }
+    private int touchId;
+
+    private Data data;
 
     // Used to calculate a valid slash distance
     private Vector3 previousPosition;
 
-    public void Initialise(Touch touch)
+    public bool isActive { get; private set; }
+
+    public void Initialise(Touch touch, Data data)
     {
-        touchID = touch.touchId;
+        touchId = touch.touchId;
+        this.data = data;
         UpdateFromTouch(touch);
     }
 
@@ -51,14 +57,14 @@ public class Slash : MonoBehaviour
         float distanceTravelled = delta.magnitude;
 
         // Determine our active status based on how far we travelled since last FixedUpdate
-        trail.emitting = isActive = distanceTravelled >= minWorldDistance;
+        trail.emitting = isActive = distanceTravelled >= data.minWorldDistance;
 
 
         // If we didn't travel far enough, stop
         if (!isActive)
             return;
 
-        foreach (var hit in Physics2D.CircleCastAll(transform.position, worldRadius, delta.normalized, distanceTravelled, hitMask))
+        foreach (var hit in Physics2D.CircleCastAll(transform.position, data.worldRadius, delta.normalized, distanceTravelled, data.hitMask))
         {
             Destroy(hit.collider.gameObject);
         }
@@ -66,7 +72,7 @@ public class Slash : MonoBehaviour
 
     public bool MatchTouch(Touch touch)
     {
-        return touchID == touch.touchId;
+        return touchId == touch.touchId;
     }
 
     private Vector3 GetWorldPosition(Touch touch)
@@ -76,7 +82,7 @@ public class Slash : MonoBehaviour
         return pos;
     }
 
-    public void OnDestroy()
+    private void OnDestroy()
     {
         onDestroy?.Invoke();
     }

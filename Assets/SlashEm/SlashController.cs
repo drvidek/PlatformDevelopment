@@ -6,7 +6,9 @@ public class SlashController : MonoBehaviour
 {
     public Slash prefab;
 
-    private List<Slash> slashesActive = new();
+    public Slash.Data slashData;
+
+    private List<Slash> slashes = new();
 
     public static Camera mainCamera { get; private set; }
 
@@ -17,15 +19,15 @@ public class SlashController : MonoBehaviour
 
     void FixedUpdate()
     {
-        foreach (var slash in slashesActive)
+        foreach (var slash in slashes)
         {
             slash.TryCast();
         }
     }
 
-    public void ReadPointer(Touch touch)
+    public void ReadTouch(Touch touch)
     {
-        foreach (var slash in slashesActive)
+        foreach (var slash in slashes)
         {
             if (slash.MatchTouch(touch))
             {
@@ -40,8 +42,8 @@ public class SlashController : MonoBehaviour
     private void AddNewSlash(Touch touch)
     {
         var slash = Instantiate(prefab);
-        slash.Initialise(touch);
-        slash.onDestroy += () => slashesActive.Remove(slash);
-        slashesActive.Add(slash);
+        slash.Initialise(touch, slashData);
+        slash.onDestroy += () => slashes.Remove(slash);
+        slashes.Add(slash);
     }
 }

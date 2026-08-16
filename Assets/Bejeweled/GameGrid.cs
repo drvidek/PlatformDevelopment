@@ -1,18 +1,18 @@
 using UnityEngine;
 
-public abstract class GameGrid : MonoBehaviour
+public abstract class GameGrid<T> : MonoBehaviour where T : GamePiece
 {
     public const int gridSize = 9;
 
     public const int gridSizeHalf = gridSize / 2;
 
-    [SerializeField] private GamePiece prefabPiece;
+    [SerializeField] private T prefabPiece;
 
-    protected GamePiece selectedPiece;
+    protected T selectedPiece;
 
     protected Grid grid;
 
-    protected GamePiece[,] pieces = new GamePiece[gridSize, gridSize];
+    protected T[,] pieces = new T[gridSize, gridSize];
 
     protected Vector3Int coordPickup;
 
@@ -30,7 +30,7 @@ public abstract class GameGrid : MonoBehaviour
         {
             for (int y = gridSizeHalf; y > -gridSizeHalf - 1; y--)
             {
-                GamePiece piecePlaced = Instantiate(prefabPiece, new(x, y), Quaternion.identity, transform);
+                T piecePlaced = Instantiate(prefabPiece, new(x, y), Quaternion.identity, transform);
                 piecePlaced.Initialise(grid);
                 Vector3Int coord = new Vector3Int(x, y);
                 AssignPieceToCoord(piecePlaced, coord);
@@ -100,7 +100,7 @@ public abstract class GameGrid : MonoBehaviour
     /// </summary>
     /// <param name="coord"></param>
     /// <returns></returns>
-    protected GamePiece GetPieceAtCoord(Vector3Int coord)
+    protected T GetPieceAtCoord(Vector3Int coord)
     {
         if (!ValidCoord(coord))
             return null;
@@ -114,7 +114,7 @@ public abstract class GameGrid : MonoBehaviour
     /// </summary>
     /// <param name="piece"></param>
     /// <param name="coord"></param>
-    protected void AssignPieceToCoord(GamePiece piece, Vector3Int coord)
+    protected void AssignPieceToCoord(T piece, Vector3Int coord)
     {
         pieces[coord.x + gridSizeHalf, coord.y + gridSizeHalf] = piece;
     }
