@@ -18,14 +18,14 @@ public class Slash : MonoBehaviour
 
     public Action onDestroy;
 
+    public bool isActive { get; private set; }
+
     private int touchId;
 
     private Data data;
 
     // Used to calculate a valid slash distance
     private Vector3 previousPosition;
-
-    public bool isActive { get; private set; }
 
     public void Initialise(Touch touch, Data data)
     {
@@ -66,7 +66,7 @@ public class Slash : MonoBehaviour
 
         foreach (var hit in Physics2D.CircleCastAll(transform.position, data.worldRadius, delta.normalized, distanceTravelled, data.hitMask))
         {
-            Destroy(hit.collider.gameObject);
+            hit.collider.GetComponent<Enemy>().Kill();
         }
     }
 

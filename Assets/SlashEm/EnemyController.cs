@@ -5,9 +5,9 @@ public class EnemyController : MonoBehaviour
 {
     public Enemy prefab;
     public float spawnInterval = 0.5f;
-    public float enemySpeedMin = 0.5f, enemySpeedMax = 0.75f;
-    private List<Enemy> enemies = new();
-    
+    public float enemySpeedMin = 0.25f, enemySpeedMax = 0.75f;
+    private List<Enemy> enemiesActive = new();
+
     // Update is called once per frame
     void Update()
     {
@@ -17,7 +17,7 @@ public class EnemyController : MonoBehaviour
             SpawnEnemy();
         }
 
-        foreach (var enemy in enemies)
+        foreach (var enemy in enemiesActive)
         {
             enemy.Move();
         }
@@ -27,8 +27,8 @@ public class EnemyController : MonoBehaviour
     {
         var enemy = Instantiate(prefab);
         enemy.Initialise(Random.Range(enemySpeedMin, enemySpeedMax));
-        enemies.Add(enemy);
-        enemy.onDestroy += () => enemies.Remove(enemy);
+        enemiesActive.Add(enemy);
+        enemy.onDestroy += () => enemiesActive.Remove(enemy);
         enemy.transform.position = Random.insideUnitCircle.normalized * 5f;
     }
 }
