@@ -1,0 +1,16 @@
+Paddle
++ speed : float
++ Move(PoiCon.Pointer) : void
+convert position to world space
+move towards that x value
+
+Ball
++ speed : float
+- Start() : void
+Get a random direction
+Move in that direction at speed
+
+Brick
+- OnCollisionEnter2D(Collision2D) : void
+if other is the ball,
+	disable the game object

@@ -1,0 +1,9 @@
+
+1. If the ball goes off the bottom/past the paddle, End the Round
+
+2. Add a canvas and a restart button
+
+3. Write a 'BrickLayer' script
+- Take in a number of bricks (or rows + columns)
+- Take in the brick prefab
+- Spawn bricks in rows & columns based on the details
