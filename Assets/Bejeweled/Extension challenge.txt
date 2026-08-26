@@ -1,0 +1,7 @@
+Put your own spin on the grid-based game
+
+Suggestions:
+- Pieces fall to fill in empty spaces below them
+- Swap neighbouring pieces only
+- Special pieces which clear a row or all of one colour
+- Checkers, chess, etc
