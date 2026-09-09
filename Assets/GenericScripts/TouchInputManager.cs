@@ -4,29 +4,16 @@ using UnityEngine.InputSystem;
 
 public class TouchInputManager : MonoBehaviour
 {
-    PlayerInput input;
-    InputAction actionPosition;
-    InputAction actionTouch;
-
+    public InputActionAsset inputActions;
     public UnityEvent<Vector2> onTouch;
     public UnityEvent<Vector2> onTouchHeld;
 
+    InputAction actionPosition;
+    InputAction actionTouch;
 
-    private bool _touchActive;
+    public bool touchActive { get; private set; }
 
-    public bool touchActive
-    {
-        get
-        {
-            return _touchActive;
-        }
-        private set
-        {
-            _touchActive = value;
-        }
-    }
-
-    public Vector2 touchPosition
+    public Vector2 inputActionPosition
     {
         get
         {
@@ -37,40 +24,48 @@ public class TouchInputManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        input = GetComponent<PlayerInput>();
-        actionPosition = input.actions["TouchPosition"];
-        actionTouch = input.actions["TouchPress"];
-        actionTouch.performed += Touch;
-        actionTouch.canceled += EndTouch;
+        actionPosition = inputActions["TouchPosition"];
+        actionTouch = inputActions["TouchPress"];
     }
 
     void OnEnable()
     {
-        actionTouch.performed += Touch;
-        actionTouch.canceled += EndTouch;
+        actionTouch.performed += TouchPerformed;
+        actionTouch.canceled += TouchEnded;
     }
 
     void OnDisable()
     {
-        actionTouch.performed -= Touch;
-        actionTouch.canceled -= EndTouch;
+        actionTouch.performed -= TouchPerformed;
+        actionTouch.canceled -= TouchEnded;
     }
 
     void Update()
     {
         if (touchActive)
         {
-            onTouchHeld.Invoke(touchPosition);
+            onTouchHeld.Invoke(inputActionPosition);
         }
     }
 
-    public void Touch(InputAction.CallbackContext context)
+    public void TouchPerformed(InputAction.CallbackContext context)
     {
         touchActive = true;
-        onTouch.Invoke(touchPosition);
+        onTouch.Invoke(inputActionPosition);
     }
 
-    public void EndTouch(InputAction.CallbackContext context)
+    public void TouchPerformed(Vector2 position)
+    {
+        touchActive = true;
+        onTouch.Invoke(position);
+    }
+
+    public void TouchEnded(InputAction.CallbackContext context)
+    {
+        TouchEnded();
+    }
+
+    public void TouchEnded()
     {
         touchActive = false;
     }

@@ -27,22 +27,22 @@ public class Slash : MonoBehaviour
     // Used to calculate a valid slash distance
     private Vector3 previousPosition;
 
-    public void Initialise(Touch touch, Data data)
+    public void Initialise(ScreenInteractionController.ScreenInteraction screenInteraction, Data data)
     {
-        touchId = touch.touchId;
+        touchId = screenInteraction.Id;
         this.data = data;
-        UpdateFromTouch(touch);
+        UpdateFromTouch(screenInteraction);
     }
 
-    public void UpdateFromTouch(Touch touch)
+    public void UpdateFromTouch(ScreenInteractionController.ScreenInteraction screenInteraction)
     {
-        if (!touch.inProgress)
+        if (!screenInteraction.isPressed)
         {
             trail.autodestruct = true;
             return;
         }
 
-        transform.position = GetWorldPosition(touch);
+        transform.position = screenInteraction.GetWorldPosition(SlashController.mainCamera);
     }
 
     public void TryCast()
@@ -70,16 +70,9 @@ public class Slash : MonoBehaviour
         }
     }
 
-    public bool MatchTouch(Touch touch)
+    public bool MatchTouch(ScreenInteractionController.ScreenInteraction touch)
     {
-        return touchId == touch.touchId;
-    }
-
-    private Vector3 GetWorldPosition(Touch touch)
-    {
-        Vector3 pos = SlashController.mainCamera.ScreenToWorldPoint(touch.screenPosition);
-        pos.z = 0;
-        return pos;
+        return touchId == touch.Id;
     }
 
     private void OnDestroy()

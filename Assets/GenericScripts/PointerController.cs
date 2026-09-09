@@ -51,8 +51,20 @@ public class PointerController : MonoBehaviour
     {
         if (isPointerActive)
         {
-            onPointerUpdate.Invoke(new Pointer(screenPosition, isPressed));
+            var pointer = new Pointer(screenPosition, isPressed);
+            onPointerUpdate.Invoke(pointer);
         }
+        #if UNITY_EDITOR
+        else
+        {
+            var interactions = ScreenInteractionController.GetLegacyInteractions();
+            if (interactions.Length > 0)
+            {
+                var pointer = new Pointer(interactions[0].screenPosition, true);
+                onPointerUpdate.Invoke(pointer);
+            }
+        }
+        #endif
     }
 
     void LateUpdate()

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
+using ScreenInteraction = ScreenInteractionController.ScreenInteraction;
 
 public class SlashController : MonoBehaviour
 {
@@ -25,24 +25,24 @@ public class SlashController : MonoBehaviour
         }
     }
 
-    public void ReadTouch(Touch touch)
+    public void ReadInteraction(ScreenInteraction screenInteraction)
     {
         foreach (var slash in slashes)
         {
-            if (slash.MatchTouch(touch))
+            if (slash.MatchTouch(screenInteraction))
             {
-                slash.UpdateFromTouch(touch);
+                slash.UpdateFromTouch(screenInteraction);
                 return;
             }
         }
 
-        AddNewSlash(touch);
+        AddNewSlash(screenInteraction);
     }
 
-    private void AddNewSlash(Touch touch)
+    private void AddNewSlash(ScreenInteraction screenInteraction)
     {
         var slash = Instantiate(prefab);
-        slash.Initialise(touch, slashData);
+        slash.Initialise(screenInteraction, slashData);
         slash.onDestroy += () => slashes.Remove(slash);
         slashes.Add(slash);
     }
