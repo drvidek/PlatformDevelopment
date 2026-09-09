@@ -119,28 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &391305266 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6961603806697000735, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
-  m_PrefabInstance: {fileID: 6003224643175359055}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &391305267
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 391305266}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d46fca96bba835241a2f4ccf04ba8bb0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fingerID: 0
-  startPosition: {x: 0, y: 0, z: 0}
-  lastPosition: {x: 0, y: 0, z: 0}
-  tapTimeThreshold: 0.3
-  tapDistanceThreshold: 5
 --- !u!1 &469019993
 GameObject:
   m_ObjectHideFlags: 0
@@ -242,7 +220,6 @@ Rigidbody2D:
   m_Constraints: 5
 --- !u!212 &469019997
 SpriteRenderer:
-  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -288,7 +265,6 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_Sprite: {fileID: 1354464064, guid: a2f03df1b65534790b869fd085dfca9c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -298,6 +274,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &469019998
 Transform:
@@ -368,6 +345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 279924ec14fb44c04966ae463a73f2ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TouchReader
+  inputActions: {fileID: 0}
   onTouch:
     m_PersistentCalls:
       m_Calls:
@@ -383,6 +361,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onTouchHeld:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &522103210
 GameObject:
   m_ObjectHideFlags: 0
@@ -449,7 +430,6 @@ BoxCollider2D:
   m_EdgeRadius: 0
 --- !u!212 &522103212
 SpriteRenderer:
-  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -495,7 +475,6 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_Sprite: {fileID: -1479104633, guid: a2f03df1b65534790b869fd085dfca9c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -505,6 +484,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &522103213
 Transform:
@@ -540,7 +520,6 @@ GameObject:
   m_IsActive: 1
 --- !u!212 &528906276
 SpriteRenderer:
-  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -586,7 +565,6 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_Sprite: {fileID: 22997168, guid: a2f03df1b65534790b869fd085dfca9c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -596,6 +574,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &528906277
 Transform:
@@ -637,14 +616,14 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 705507993}
   m_Enabled: 1
-  serializedVersion: 12
+  serializedVersion: 11
   m_Type: 1
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
-  m_CookieSize2D: {x: 10, y: 10}
+  m_CookieSize: 10
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
@@ -955,10 +934,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6961603806697000735, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 391305267}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
