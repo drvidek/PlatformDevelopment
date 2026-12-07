@@ -1,9 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-public class UIManager : MonoBehaviour, IStop, IReset
+public class UIManager : MonoBehaviour, IStop, IRestart
 {
     [SerializeField] private GameObject endPanel;
 
@@ -24,8 +22,9 @@ public class UIManager : MonoBehaviour, IStop, IReset
         endPanel.SetActive(true);
     }
 
-    public void Reset()
+    public void Restart()
     {
+        UpdateCurrentScore(0);
         endPanel.SetActive(false);
     }
 }

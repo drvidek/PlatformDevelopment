@@ -5,11 +5,12 @@ using UnityEngine.InputSystem;
 public class TouchInputManager : MonoBehaviour
 {
     public InputActionAsset inputActions;
+
     public UnityEvent<Vector2> onTouch;
     public UnityEvent<Vector2> onTouchHeld;
 
     InputAction actionPosition;
-    InputAction actionTouch;
+    InputAction actionPress;
 
     public bool touchActive { get; private set; }
 
@@ -24,20 +25,21 @@ public class TouchInputManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
+        inputActions.Enable();
         actionPosition = inputActions["TouchPosition"];
-        actionTouch = inputActions["TouchPress"];
+        actionPress = inputActions["TouchPress"];
     }
 
     void OnEnable()
     {
-        actionTouch.performed += TouchPerformed;
-        actionTouch.canceled += TouchEnded;
+        actionPress.performed += TouchPerformed;
+        actionPress.canceled += TouchEnded;
     }
 
     void OnDisable()
     {
-        actionTouch.performed -= TouchPerformed;
-        actionTouch.canceled -= TouchEnded;
+        actionPress.performed -= TouchPerformed;
+        actionPress.canceled -= TouchEnded;
     }
 
     void Update()
@@ -54,18 +56,7 @@ public class TouchInputManager : MonoBehaviour
         onTouch.Invoke(inputActionPosition);
     }
 
-    public void TouchPerformed(Vector2 position)
-    {
-        touchActive = true;
-        onTouch.Invoke(position);
-    }
-
     public void TouchEnded(InputAction.CallbackContext context)
-    {
-        TouchEnded();
-    }
-
-    public void TouchEnded()
     {
         touchActive = false;
     }

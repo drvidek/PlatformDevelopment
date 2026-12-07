@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PipeSpawner : MonoBehaviour, IStop, IReset
+public class PipeSpawner : MonoBehaviour, IStop, IRestart
 {
     [Tooltip("The pair of pipes to spawn")]
     [SerializeField] private GameObject pipePrefab;
@@ -16,7 +16,7 @@ public class PipeSpawner : MonoBehaviour, IStop, IReset
     private PipePair[] pipesInScene = new PipePair[4];
     private int pipeIndex = 0;
 
-    public void Reset()
+    public void Restart()
     {
         pipeLastSpawnTime = Time.time;
 
@@ -41,7 +41,7 @@ public class PipeSpawner : MonoBehaviour, IStop, IReset
 
     private void Update()
     {
-        if (!RoundManager.Singleton.RoundActive)
+        if (!RoundManager.Singleton.roundActive)
             return;
 
         if (Time.time > pipeLastSpawnTime + pipeSpawnDelay)

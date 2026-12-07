@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Paddle : MonoBehaviour, IReset
+public class Paddle : MonoBehaviour, IRestart
 {
     [Tooltip("How fast the paddle can move towards the touch input")]
     [SerializeField] private float speed;
@@ -50,7 +50,7 @@ public class Paddle : MonoBehaviour, IReset
         transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
     }
 
-    public void Reset()
+    public void Restart()
     {
         transform.position = new(0, transform.position.y, transform.position.z);
     }

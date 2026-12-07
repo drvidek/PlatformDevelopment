@@ -1,11 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public interface IReset
+public interface IRestart
 {
-    public void Reset();
+    public void Restart();
 }
 
 public interface IStop
@@ -15,26 +13,51 @@ public interface IStop
 
 public class RoundManager : MonoBehaviour
 {
+    // Singleton - a design pattern to help simplify accessing objects
+    // A singleton is a static instance of a class
+    // It should be the ONLY instance of the class in your scene/in memory
+    // It acts as a central source of information and functionality
+    // It is publicly accessible for other scripts to reference and read
+    // It cannot be set by an external script, and we must make sure there is only one instance active
     private static RoundManager _singleton;
 
     public static RoundManager Singleton
     {
-        get => _singleton;
-        set
+        get
         {
+            return _singleton;
+        }
+        private set
+        {
+            // If a singleton is already set
             if (_singleton != null)
             {
-                Debug.LogWarning($"RoundManager already has a singleton! Make sure there is only one RoundManager in your scene.");
+                // Display a warning
+                Debug.LogWarning("RoundManager already has a singleton! Make sure there is only one RoundManager in your scene.");
+
+                // Destroy the imposter component
                 Destroy(value);
+
+                // Stop here
                 return;
             }
+
+            // Otherwise we can set this component as the singleton
             _singleton = value;
         }
     }
 
+    public bool roundActive { get; private set; }
+
+    private IStop[] stoppers;
+    
+    private IRestart[] restarters;
+
     public void Awake()
     {
         Singleton = this;
+        stoppers = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<IStop>().ToArray();
+        restarters = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<IRestart>().ToArray();
     }
 
     private void OnDestroy()
@@ -43,8 +66,6 @@ public class RoundManager : MonoBehaviour
             _singleton = null;
     }
 
-    private bool roundActive = true;
-    public bool RoundActive => roundActive;
 
     public void Start()
     {
@@ -55,16 +76,16 @@ public class RoundManager : MonoBehaviour
     {
         roundActive = true;
 
-        foreach (IReset item in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<IReset>())
+        foreach (IRestart item in restarters)
         {
-            item.Reset();
+            item.Restart();
         }
     }
 
     public void EndGame()
     {
         roundActive = false;
-        foreach (IStop item in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<IStop>())
+        foreach (IStop item in stoppers)
         {
             item.Stop();
         }

@@ -1,41 +1,55 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
-public class ScoreKeeper : MonoBehaviour, IReset
+public class ScoreKeeper : MonoBehaviour, IStop, IRestart
 {
-    private int score;
-    public int Score => score;
+    // This is a property - a special type of value which controls how to get and set data
+    // This property allows anyone to read the value of score (get)
+    // It only allows this script to change the value of score (private set)
+    public int score { get; private set; }
+
+    [SerializeField] private string highscoreKey;
+
+    public UnityEvent<int> onScoreChange;
+    public UnityEvent<int> onScoreFinal;
 
     public void IncreaseScore(int points)
     {
         score += points;
+        onScoreChange.Invoke(score);
     }
 
-    public void Reset()
+    public void Stop()
+    {
+        onScoreFinal.Invoke(TryToSaveHighScore() ? score : GetHighscore());
+    }
+
+    public void Restart()
     {
         score = 0;
     }
 
-    public bool TryToSaveHighScore(string gameName)
+    public bool TryToSaveHighScore()
     {
-        if (!PlayerPrefs.HasKey(gameName))
+        if (!PlayerPrefs.HasKey(highscoreKey))
         {
-            PlayerPrefs.SetInt(gameName, score);
+            PlayerPrefs.SetInt(highscoreKey, score);
             PlayerPrefs.Save();
             return true;
         }
-        if (score > PlayerPrefs.GetInt(gameName))
+        if (score > PlayerPrefs.GetInt(highscoreKey))
         {
-            PlayerPrefs.SetInt(gameName,score);
+            PlayerPrefs.SetInt(highscoreKey, score);
             PlayerPrefs.Save();
             return true;
         }
         return false;
     }
 
-    public int GetHighscore(string gameName)
+    public int GetHighscore()
     {
-        return PlayerPrefs.GetInt(gameName);
+        return PlayerPrefs.GetInt(highscoreKey);
     }
 }

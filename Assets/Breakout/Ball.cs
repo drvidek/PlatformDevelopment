@@ -2,12 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Ball : MonoBehaviour, IReset, IStop
+public class Ball : MonoBehaviour, IRestart, IStop
 {
     public const float maximumAngle = 90f;
     private Rigidbody2D rb;
     private ScoreKeeper scoreKeeper;
-    private UIManager uiManager;
 
     [SerializeField] private float speed = 3;
 
@@ -27,8 +26,7 @@ public class Ball : MonoBehaviour, IReset, IStop
         rb = GetComponent<Rigidbody2D>();
         homePosition = transform.position;
         scoreKeeper = GetComponent<ScoreKeeper>();
-        uiManager = FindAnyObjectByType<UIManager>();
-        Reset();
+        Restart();
     }
 
     public void Update()
@@ -95,7 +93,6 @@ public class Ball : MonoBehaviour, IReset, IStop
         {
             collision.gameObject.SetActive(false);
             scoreKeeper.IncreaseScore(1);
-            uiManager.UpdateCurrentScore(scoreKeeper.Score);
         }
     }
 
@@ -103,8 +100,6 @@ public class Ball : MonoBehaviour, IReset, IStop
     {
         if (collider.tag == "Killzone")
         {
-            uiManager.UpdateCurrentHighscore(scoreKeeper.TryToSaveHighScore("Breakout") ? scoreKeeper.Score : scoreKeeper.GetHighscore("Breakout"));
-
             RoundManager.Singleton.EndGame();
         }
     }
@@ -120,10 +115,9 @@ public class Ball : MonoBehaviour, IReset, IStop
         rb.simulated = false;
     }
 
-    public void Reset()
+    public void Restart()
     {
         rb.simulated = true;
-
         transform.position = homePosition;
         rb.linearVelocity = Random.insideUnitCircle.normalized * speed;
     }
