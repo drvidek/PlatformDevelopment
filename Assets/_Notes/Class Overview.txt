@@ -1,5 +1,5 @@
 /// Class Goals ///
-- Primarily using the new Input System (only use old touch manager for editor testing)
+- Primarily using the new Input System (only use old input manager for editor testing)
 - Reading and responding to touch inputs
 - Managing one project across multiple platforms
 - Optimising projects to work on lower-end devices

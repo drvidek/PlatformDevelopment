@@ -1,13 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class ScoreKeeper : MonoBehaviour, IStop, IRestart
 {
-    // This is a property - a special type of value which controls how to get and set data
-    // This property allows anyone to read the value of score (get)
-    // It only allows this script to change the value of score (private set)
     public int score { get; private set; }
 
     [SerializeField] private string highscoreKey;

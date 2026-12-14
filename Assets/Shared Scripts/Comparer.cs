@@ -42,4 +42,10 @@ public class Comparer : MonoBehaviour
         }
         onCompare.Invoke(result);
     }
+
+    public void Compare(int value)
+    {
+        // We must cast this to a float manually or we will recursively call this function endlessly
+        Compare((float)value);
+    }
 }

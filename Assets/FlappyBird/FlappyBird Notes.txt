@@ -1,28 +1,36 @@
 
 This project may take 2 weeks.
 
-It lays a lot of important foundations and creates reusable scripts for our future projects.
+It lays a lot of important foundations and creates reusable scripts for our future games in this project.
+
+// PART ONE - BASIC SETUP //
+This part should mostly be revision of previously learned concepts, with no major curveballs
+    - You should be able to move relatively quickly through each step here
 
 First, go to the Build Settings and switch the platform to Android (or iOS depending on your target device)
     - the Game window will now offer a variety of aspect ratios suitable for that target
     - setting to Android or iOS is required for Unity Remote connectivity (see the Unity Remote Setup note)
 
-Next, we need some basic setup for mobile input
-    - Create an Input Action Map for mobile controls
-    - Configure touch input for player actions
+Next, we need some basic setup for mobile inputs
+    - Create an Input Action Map Asset
+    - Configure inputs for player actions using a touchscreen control scheme
     - Include matching mouse inputs for development and testing on PC
 
 Since Flappy Bird only needs one input (a tap), we can write a simple input handler to read the input map
-    - Write the TouchInputManager script to handle touch and mouse input
+    - Write the TouchInputManager script to handle touch and mouse input via the Input Action Map you just made
 
-Now we can write the player controller script to handle the tap input and control the bird's movement
-    - Challenge the learners to write their own player controller script
-    - Flap/Jump should be contained in a public method we can trigger via TouchInputManager
+Now we can write the FlappyPlayer script to control the bird's movement
+    - For now, just write the rb variable and the 'Jump' method
+    - Connect the Jump method to the TouchInputManager's onTouch event
 
 Next we will write the pipe manager and pipe pair scripts
     - Discuss how mobile games require more attention to optimisation and efficient object management
     - We will implement a basic custom pooling system for the pipes to reuse just 4 instances
     - Write PipePair first, then write PipeManager, excluding the interfaces
+
+
+// PART TWO - ROUND MANAGEMENT //
+This part introduces three new C# concepts - interfaces, properties, and singletons. You will need to take this part more slowly.
 
 Discuss how now we need a way to control the state of the game round, and how game objects need to respond
     - We will approach this in two ways:
@@ -33,14 +41,40 @@ First, discuss how our game objects need to respond to changes in the round stat
     - Some things need to stop, some things need to restart, some need both
     - But the needs of each 'stop' and 'restart' are very different
     - So classic inheritance and polymorphism isn't the best approach here
-    - Go to the slides and cover Interfaces (2 slides)
+    - Go to the slides and cover Bob & Interfaces (7 slides total)
 
-Now we'll write a script to act as a central source of whether gameplay/the round is active
-    - Write the RoundManager script to manage the state of the round
-    - Implement methods to start, stop, and restart the round
-    - Use a singleton pattern for easy access from other scripts
+Create the two interfaces IStop and IRestart and implement them in FlappyPlayer and PipeManager.
 
-- Creating UI scripts
-    - Interfaces
-    - Singletons
-- Scorekeeper
+Now we'll write a script to act as a central source of whether gameplay/the 'round' is active
+    - Create the RoundManager script
+    - Discuss how we want to control who gets to read and write the 'round active' value
+        - Go to the slides and cover Properties (5 slides total, to the end)
+    - Write the Start, NewGame, and EndGame methods for RoundManager
+
+Now discuss how, in order to interact with RoundManager, other scripts need a reference to it
+    - We could manually assign a reference to RoundManager in each script?
+        - This is tedious and error-prone
+    - We could use the various .Find() functions?
+        - This is repetitive and those functions are expensive
+    - Instead, we want one globally accessible instance of the class... sounds like a Static value, right?
+
+Discuss the singleton pattern as a solution for having a globally accessible instance
+    - Explain how the singleton ensures only one instance exists
+    - Show how to implement the singleton in RoundManager
+    - Finally, demonstrate accessing RoundManager.Singleton from other scripts to read the roundActive property
+
+// PART THREE - SCORE AND GUI //
+This part will use the new techniques (properties and interfaces) with existing knowledge to create some final polish.
+
+Create the Canvas and the contained objects.
+    - Connect the Restart button with the RoundManager.NewGame function
+    - Write the FrameRateCounter script and implement it on the FPS label
+    - Write the UIManager script and connect it as required in the scene
+
+Finally, write the ScoreKeeper script together. Attach it to the player object, and write 'OnTriggerExit2D' in the player script.
+
+Connect the UIManager script to the two UnityEvents in the ScoreKeeper component.
+
+You should now have a complete working version of FlappyBird with round restarts and high-score tracking.
+
+Make the Canvas a prefab as we will reuse it in all of our projects.

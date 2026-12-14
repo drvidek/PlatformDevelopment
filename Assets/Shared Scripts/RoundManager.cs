@@ -57,7 +57,7 @@ public class RoundManager : MonoBehaviour
     // We can separately control how scripts read and write this value
     // Here, the value is public, so 'get' indicates public reading
     // The 'private set' indicates only this class can modify the value
-    public bool roundActive { get; private set; }
+    public bool roundActive { get; private set; } = true;
 
     private IStop[] stoppers;
 
