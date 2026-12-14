@@ -1,26 +1,19 @@
 using System.Linq;
 using UnityEngine;
 
-public interface IRestart
-{
-    public void Restart();
-}
-
-public interface IStop
-{
-    public void Stop();
-}
-
 public class RoundManager : MonoBehaviour
 {
+    ////// TEACHER! Do not implement the singleton at first
+    /// The learners have not yet covered properties, so this will overwhelm them
+    /// Write the rest of this script first
+    #region Exclude this singleton implementation at first
     // Singleton - a design pattern to help simplify accessing objects
     // A singleton is a static instance of a class
-    // It should be the ONLY instance of the class in your scene/in memory
     // It acts as a central source of information and functionality
-    // It is publicly accessible for other scripts to reference and read
-    // It cannot be set by an external script, and we must make sure there is only one instance active
     private static RoundManager _singleton;
 
+    // It is publicly accessible via a property for other scripts to reference and read
+    // It should be the ONLY instance of the class in your scene/in memory
     public static RoundManager Singleton
     {
         get
@@ -47,17 +40,10 @@ public class RoundManager : MonoBehaviour
         }
     }
 
-    public bool roundActive { get; private set; }
-
-    private IStop[] stoppers;
-    
-    private IRestart[] restarters;
 
     public void Awake()
     {
         Singleton = this;
-        stoppers = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<IStop>().ToArray();
-        restarters = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<IRestart>().ToArray();
     }
 
     private void OnDestroy()
@@ -65,11 +51,25 @@ public class RoundManager : MonoBehaviour
         if (Singleton == this)
             _singleton = null;
     }
+    #endregion
+
+    // This is a special field called a property
+    // We can separately control how scripts read and write this value
+    // Here, the value is public, so 'get' indicates public reading
+    // The 'private set' indicates only this class can modify the value
+    public bool roundActive { get; private set; }
+
+    private IStop[] stoppers;
+
+    private IRestart[] restarters;
 
 
     public void Start()
     {
         Application.targetFrameRate = 60;
+
+        stoppers = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<IStop>().ToArray();
+        restarters = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<IRestart>().ToArray();
     }
 
     public void NewGame()

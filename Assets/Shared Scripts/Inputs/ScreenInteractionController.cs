@@ -68,13 +68,26 @@ public class ScreenInteractionController : MonoBehaviour
     /// </summary>
     public UnityEvent<ScreenInteraction> onInteraction;
 
-    void Start()
+    public UnityEvent<int> onTouchCount;
+
+    void OnEnable()
     {
         EnhancedTouchSupport.Enable();
+        if (inputActions)
+            inputActions.Enable();
+    }
+
+    void OnDisable()
+    {
+        EnhancedTouchSupport.Disable();
+        if (inputActions)
+            inputActions.Disable();
     }
 
     void Update()
     {
+        #region Multi-Touch Input handling
+        // Check if there are touches from the Enhanced Touch system
         if (Touch.activeTouches.Count > 0)
         {
             int i = 0;
@@ -89,59 +102,87 @@ public class ScreenInteractionController : MonoBehaviour
                     break;
                 }
             }
-
+            onTouchCount.Invoke(i);
             // If there are active touches, we don't want to check other inputs
             return;
         }
+        #endregion
 
-        var action = inputActions["TouchPress"];
-
-        // We check for released so we know when a simulated touch ends
-        if (action.IsPressed() || action.WasReleasedThisFrame())
+        #region Input Action handling
+        // If we have an input action asset assigned...
+        if (inputActions != null)
         {
-            // Manually construct a ScreenInteraction from the input actions
-            onInteraction.Invoke(new ScreenInteraction(inputActions["TouchPosition"].ReadValue<Vector2>(), action.IsPressed(), 0));
+            // Check for input from the Input Action system (simulated touch)
+            var action = inputActions["TouchPress"];
 
-            // Like before, we should return here early to avoid processing other input methods
-            return;
+            // We check for released so we know when a simulated touch ends
+            if (action.IsPressed() || action.WasReleasedThisFrame())
+            {
+                // Manually construct a ScreenInteraction from the input actions
+                onInteraction.Invoke(new ScreenInteraction(inputActions["TouchPosition"].ReadValue<Vector2>(), action.IsPressed(), 0));
+
+                // Since we're simulating a single touch, we invoke the touch count with 1
+                onTouchCount.Invoke(1);
+
+                // Like before, we should return here early to avoid processing other input methods
+                return;
+            }
         }
+        #endregion
 
+        #region Legacy Input handling (Editor only)
         // We don't want to use the old input manager at all,
         // unless we're in the Unity Editor for testing purposes
+        // So we will conditional compile the following code to only run in the Unity Editor
+
 #if UNITY_EDITOR
-        // If we're getting inputs from the Unity Editor (mouse or touch simulation)
-        foreach (var interaction in GetLegacyInteractions())
+        // Get legacy interactions 
+        var legacyInteractions = GetLegacyInteractions();
+        // Invoke an event for each legacy interaction
+        foreach (var interaction in legacyInteractions)
         {
             onInteraction.Invoke(interaction);
         }
+
+        // Invoke the touch count event with the number of legacy interactions
+        onTouchCount.Invoke(legacyInteractions.Length);
 #endif
+
+        #endregion
     }
 
+    /// <summary>
+    /// Retrieves any current legacy touch our mouse inputs and constructs corresponding ScreenInteraction objects.
+    /// </summary>
     public static ScreenInteraction[] GetLegacyInteractions()
     {
+        // If there are any active touches...
         if (Input.touchCount > 0)
         {
             ScreenInteraction[] interactions = new ScreenInteraction[Input.touchCount];
-            // Loop through all touches allowed and invoke the onTouch event for each one
+            // Loop through all touches allowed and construct ScreenInteraction objects for each one
             for (int i = 0; i < Input.touchCount; i++)
             {
                 UnityEngine.Touch touch = Input.GetTouch(i);
                 interactions[i] = new ScreenInteraction(touch);
             }
 
-            // Since touches count as mouse inputs, we need to stop early here
+            // Since touches count as mouse inputs, we need to stop early here or we will get duplicate input events
             return interactions;
         }
 
-        // Fallback to the mouse if touch fails
+        // If there's no touches, we fall back to checking the mouse input
+
+        // If the mouse is held down or released, we consider it as an interaction
         if (Input.GetMouseButton(0) || Input.GetMouseButtonUp(0))
         {
-            // 'isPressed' here is based on whether the mouse button is held down
+            // 'isPressed' here is based on whether the mouse button is held down, so we can capture the interaction ending
             var interaction = new ScreenInteraction(Input.mousePosition, Input.GetMouseButton(0), 0);
             return new ScreenInteraction[] { interaction };
         }
 
         // Returning an empty array is safer than returning null
+        // You can 'iterate' over an empty array, but a null value will throw an error
         return new ScreenInteraction[0];
     }
 }

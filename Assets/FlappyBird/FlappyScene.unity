@@ -512,7 +512,7 @@ GameObject:
   - component: {fileID: 528906277}
   - component: {fileID: 528906276}
   m_Layer: 0
-  m_Name: bg0
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -846,14 +846,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 63800822406663701, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 215
-      objectReference: {fileID: 0}
-    - target: {fileID: 63800822406663701, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 8.6422
-      objectReference: {fileID: 0}
     - target: {fileID: 227317494744684287, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -933,18 +925,6 @@ PrefabInstance:
     - target: {fileID: 227317494744684287, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1460732176643768311, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
-      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
-      value: 1801810542
-      objectReference: {fileID: 0}
-    - target: {fileID: 1954878672754933747, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 469019994}
-    - target: {fileID: 4150039819925219617, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
-      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
-      value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 6961603806697000735, guid: ee1b2abd9fccb4b6b8dec0c55c7a4327, type: 3}
       propertyPath: m_Name

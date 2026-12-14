@@ -1,0 +1,46 @@
+
+This project may take 2 weeks.
+
+It lays a lot of important foundations and creates reusable scripts for our future projects.
+
+First, go to the Build Settings and switch the platform to Android (or iOS depending on your target device)
+    - the Game window will now offer a variety of aspect ratios suitable for that target
+    - setting to Android or iOS is required for Unity Remote connectivity (see the Unity Remote Setup note)
+
+Next, we need some basic setup for mobile input
+    - Create an Input Action Map for mobile controls
+    - Configure touch input for player actions
+    - Include matching mouse inputs for development and testing on PC
+
+Since Flappy Bird only needs one input (a tap), we can write a simple input handler to read the input map
+    - Write the TouchInputManager script to handle touch and mouse input
+
+Now we can write the player controller script to handle the tap input and control the bird's movement
+    - Challenge the learners to write their own player controller script
+    - Flap/Jump should be contained in a public method we can trigger via TouchInputManager
+
+Next we will write the pipe manager and pipe pair scripts
+    - Discuss how mobile games require more attention to optimisation and efficient object management
+    - We will implement a basic custom pooling system for the pipes to reuse just 4 instances
+    - Write PipePair first, then write PipeManager, excluding the interfaces
+
+Discuss how now we need a way to control the state of the game round, and how game objects need to respond
+    - We will approach this in two ways:
+        1. A convenient way for game objects to respond to stop and restart events (interfaces)
+        2. A central manager to control the round state (RoundManager)
+
+First, discuss how our game objects need to respond to changes in the round state
+    - Some things need to stop, some things need to restart, some need both
+    - But the needs of each 'stop' and 'restart' are very different
+    - So classic inheritance and polymorphism isn't the best approach here
+    - Go to the slides and cover Interfaces (2 slides)
+
+Now we'll write a script to act as a central source of whether gameplay/the round is active
+    - Write the RoundManager script to manage the state of the round
+    - Implement methods to start, stop, and restart the round
+    - Use a singleton pattern for easy access from other scripts
+
+- Creating UI scripts
+    - Interfaces
+    - Singletons
+- Scorekeeper

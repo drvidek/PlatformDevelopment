@@ -1,6 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+
+/////// TEACHER! Do not implement the interfaces at first
+/// You will implement them later after we start writing the RoundManager
 
 public class PipeSpawner : MonoBehaviour, IStop, IRestart
 {
@@ -16,6 +17,7 @@ public class PipeSpawner : MonoBehaviour, IStop, IRestart
     private PipePair[] pipesInScene = new PipePair[4];
     private int pipeIndex = 0;
 
+    #region Exclude these interface implementations at first
     public void Restart()
     {
         pipeLastSpawnTime = Time.time;
@@ -38,6 +40,7 @@ public class PipeSpawner : MonoBehaviour, IStop, IRestart
             pipe.Stop();
         }
     }
+    #endregion
 
     private void Update()
     {

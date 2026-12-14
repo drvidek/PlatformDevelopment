@@ -5,48 +5,18 @@ public class Paddle : MonoBehaviour, IRestart
     [Tooltip("How fast the paddle can move towards the touch input")]
     [SerializeField] private float speed;
 
-    /*
-    private int fingerCurrentId = -1;
-
-    // Update is called once per frame
-    void Update()
+    public void GetPointer(ScreenInteractionController.ScreenInteraction interaction)
     {
-        if (!RoundManager.Singleton.RoundActive)
-            return;
-
-        Vector2 point = new Vector2();
-
-#if UNITY_EDITOR
-        if (!Input.GetMouseButton(0))
-            return;
-
-        point = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-
-#else
-
-        if (!TouchReciever.TryGetTouch(ref fingerCurrentId, out Touch touch))
-        {
-            fingerCurrentId = -1;
-            return;
-        }
-
-        point = Camera.main.ScreenToWorldPoint(touch.position);
-
-#endif
-
-        MoveTowards(point);
-
-    }
-    */
-
-    public void GetPointer(PointerController.Pointer pointer)
-    {
-        MoveTowards(pointer.GetWorldPosition(Camera.main));
+        // Camera.main is expensive but for simplicity we will use it here
+        MoveTowards(interaction.GetWorldPosition(Camera.main));
     }
 
     public void MoveTowards(Vector2 position)
     {
+        // Construct a target based on the input x position, but keeping the current y and z positions
         Vector3 target = new Vector3(position.x, transform.position.y, transform.position.z);
+
+        // Move our current position towards that target with our speed
         transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
     }
 
