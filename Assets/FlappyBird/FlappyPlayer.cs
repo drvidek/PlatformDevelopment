@@ -1,17 +1,17 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class FlappyPlayer : MonoBehaviour, IRestart
 {
     [SerializeField] private float jumpPower;
+    public UnityEvent<int> onScore;
     private Rigidbody2D rb;
     private Vector3 homePosition;
-    private ScoreKeeper scoreKeeper;
 
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        scoreKeeper = GetComponent<ScoreKeeper>();
         homePosition = transform.position;
     }
 
@@ -36,7 +36,7 @@ public class FlappyPlayer : MonoBehaviour, IRestart
     {
         if (RoundManager.Singleton.roundActive && collision.attachedRigidbody && collision.attachedRigidbody.GetComponent<PipePair>())
         {
-            scoreKeeper.IncreaseScore(1);
+            onScore.Invoke(1);
         }
     }
 

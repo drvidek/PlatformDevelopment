@@ -1,6 +1,6 @@
 /// Class Goals ///
 - Primarily using the new Input System (only use old input manager for editor testing)
-- Reading and responding to touch inputs
+- Reading and responding to different touch inputs
 - Managing one project across multiple platforms
 - Optimising projects to work on lower-end devices
 - Introduce powerful new scripting concepts
@@ -8,12 +8,14 @@
 /// Class Outline ///
 The lessons are approximately split between two terms. Term one is more programming-focused, where term two is more Editor focused.
 
-In term one, the focus is on mobile development. There are five mini-projects which you will make together with the learners:
+In term one, the focus is on mobile development. There are five mini-projects which you will make together with the learners.:
 - A flappy-bird clone
 - A breakout clone
 - A fruit ninja clone
 - A bejewelled/candy crush clone
-- A 3D controller with some touch controls
+- A 3D scene with camera touch controls
+
+These projects are designed to teach learners some fundamentals of mobile inputs (touch, drag, mutli-touch) and simple mobile game designs.
 
 In term two, the focus is on profiling, optimisation, and building for multiple platforms. This involves:
 - Lighting and optimising
@@ -25,5 +27,5 @@ In term two, the focus is on profiling, optimisation, and building for multiple 
 To teach this class, you will need the following:
 - Strong understanding of the new Input System
 - A mobile phone which can be used with Unity Remote
-	- St Leonards campus has 9x Google Pixel phones for this class
+	- St Leonards campus has nine Google Pixel phones for this class
 - C# language features Properties, Interfaces, and Conditional Compiling

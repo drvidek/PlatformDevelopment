@@ -7,6 +7,8 @@ It lays a lot of important foundations and creates reusable scripts for our futu
 This part should mostly be revision of previously learned concepts, with no major curveballs
     - You should be able to move relatively quickly through each step here
 
+Create a new, Universal 2D project in Unity. All our mobile games will be 2D.
+
 First, go to the Build Settings and switch the platform to Android (or iOS depending on your target device)
     - the Game window will now offer a variety of aspect ratios suitable for that target
     - setting to Android or iOS is required for Unity Remote connectivity (see the Unity Remote Setup note)
